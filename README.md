@@ -62,3 +62,18 @@ The `assets/` folder also includes the Android launcher icon variants.
 | mdpi | hdpi | xhdpi | xxhdpi | xxxhdpi |
 | --- | --- | --- | --- | --- |
 | ![Round mdpi launcher icon](assets/ic_launcher-round-mdpi.webp) | ![Round hdpi launcher icon](assets/ic_launcher-round-hdpi.webp) | ![Round xhdpi launcher icon](assets/ic_launcher-round-xhdpi.webp) | ![Round xxhdpi launcher icon](assets/ic_launcher-round-xxhdpi.webp) | ![Round xxxhdpi launcher icon](assets/ic_launcher-round-xxxhdpi.webp) |
+
+
+## CandleRush brand and illustrations
+
+![CandleRush logo](assets/candlerush-logo.png)
+
+A warm, botanical visual direction for handmade candles, catalog imagery, and gifting.
+
+| Candle collection | Candle maker | Scent range |
+| --- | --- | --- |
+| ![Handmade candle collection](assets/candle-collection.png) | ![Candle maker at work](assets/candle-maker.png) | ![Candle scent range](assets/scent-range.png) |
+
+| Gift set | Evening glow | Studio inventory |
+| --- | --- | --- |
+| ![Candle gift set](assets/gift-set.png) | ![Candle at dusk](assets/evening-glow.png) | ![Candle studio inventory](assets/studio-inventory.png) |
