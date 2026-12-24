@@ -1,3 +1,3 @@
 # CandleRushAdmin image assets
 
-These are the candle placeholder artwork and Android launcher icon variants included with the app source. The `mdpi` through `xxxhdpi` files are the original density-specific launcher resources.
+This folder contains the candle placeholder artwork and seven original CandleRush brand images. The generated set includes one logo and six coordinated candle, maker, scent, gift, evening, and studio illustrations.
