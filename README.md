@@ -42,3 +42,10 @@ The build requires the local `app/src/google-services.json` file described above
 
 The canonical remote for this project is `https://github.com/mansiisharmaa/CandleRushAdmin.git`. Keep generated build output and local Firebase configuration out of commits.
 
+
+
+## Image assets
+
+![Candle placeholder artwork](assets/candle.jpg)
+
+The `assets/` folder also includes the Android launcher icon variants.
