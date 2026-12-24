@@ -29,8 +29,13 @@ jobs:
 
       - name: Install Android SDK 33
         run: |
-          yes | sdkmanager --licenses
-          sdkmanager --install 'platforms;android-33' 'build-tools;33.0.2'
+          sdk_root="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          sdkmanager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$sdkmanager" ]; then
+            sdkmanager="$(find "$sdk_root/cmdline-tools" -type f -name sdkmanager | head -n 1)"
+          fi
+          yes | "$sdkmanager" --licenses
+          "$sdkmanager" --install 'platforms;android-33' 'build-tools;33.0.2'
 
       - name: Extract Android project
         run: unzip -q CandleRushAdmin-Mansi-source-fixed.zip -d source
