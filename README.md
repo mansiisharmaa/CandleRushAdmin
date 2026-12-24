@@ -1,52 +1,19 @@
 # CandleRushAdmin
 
-Android admin app for managing candle categories and viewing customer orders.
+Solo-maintained Android admin app for CandleRush, built by **Mansi Sharma**.
 
-## Stack
+## What it does
 
-- Kotlin and Android Views
-- Firebase Authentication for email and password sign-in
-- Cloud Firestore for categories, subcategories, orders, and customer lookups
-- Firebase Storage for category and product images
+- Manages candle categories and subcategories
+- Reviews customer orders and profile details
+- Uses Firebase Authentication, Cloud Firestore, and Firebase Storage
+- Uses a candle-brand logo and six matching project illustrations
 
-The Android application ID is `com.example.candlerushadmin`.
+Android application ID: `com.example.candlerushadmin`.
 
-## Project map
-
-![CandleRushAdmin architecture and data flow](CandleRushAdmin-architecture.svg)
-
-The Android app signs administrators in with Firebase Authentication, reads and edits catalog data in Cloud Firestore, and stores catalog images in Firebase Storage. Order views join order records with customer profiles. Firestore rules must grant the admin app access without exposing customer information to shopper accounts.
-
-## Firebase setup
-
-The intended Firebase project already exists as **Candles** (`candles-c8482`). Its Firebase Console has an Android app named **Admin** registered with the exact application ID used by this project. The local `app/src/google-services.json` is configured for that app and is intentionally excluded from Git by `.gitignore`.
-
-1. For another checkout, download the Admin app's `google-services.json` from Firebase Console project settings and place it at `app/src/google-services.json`.
-2. Email/Password sign-in is enabled in the existing project. The current Firestore rule expired on April 9, 2025, and denies client access now. Review and deploy rules that fit both this admin app and the customer app before expecting database reads or writes to work.
-3. Firebase Storage is associated with the project, but the Firebase Console currently requests a plan upgrade to recover bucket access. Image uploads may require a billing-plan change. Check pricing and set budgets before upgrading.
-4. Provision admin accounts through a trusted Firebase administration workflow. This app has a sign-in screen, but app navigation alone does not enforce an admin role.
-
-The Firebase client configuration is not a service-account credential. Keep it local and never add service-account JSON files, private keys, keystores, or passwords to this repository.
-
-## Build
-
-Install JDK 17 and Android SDK Platform 33, then open the project in Android Studio or run:
-
-```powershell
-.\gradlew.bat assembleDebug
-```
-
-The build requires the local `app/src/google-services.json` file described above.
-
-## Git
-
-The canonical remote for this project is `https://github.com/mansiisharmaa/CandleRushAdmin.git`. Keep generated build output and local Firebase configuration out of commits.
-
-## CandleRush brand and illustrations
+## Artwork
 
 ![CandleRush logo](assets/candlerush-logo.png)
-
-A warm, botanical visual direction for handmade candles, catalog imagery, and gifting.
 
 | Candle collection | Candle maker | Scent range |
 | --- | --- | --- |
@@ -55,3 +22,29 @@ A warm, botanical visual direction for handmade candles, catalog imagery, and gi
 | Gift set | Evening glow | Studio inventory |
 | --- | --- | --- |
 | ![Candle gift set](assets/gift-set.png) | ![Candle at dusk](assets/evening-glow.png) | ![Candle studio inventory](assets/studio-inventory.png) |
+
+## Firebase setup and access
+
+The Android app is registered in Firebase project **Candles** (`candles-c8482`). Keep `google-services.json` local at `app/src/google-services.json`. Do not commit Firebase service-account credentials, private keys, passwords, keystores, or the Android client configuration.
+
+Admin access is checked using a boolean Firebase custom claim named `admin`. Assign it only through a trusted Firebase Admin SDK process. Client navigation is not a security boundary. The claim must also be required in Firestore and Storage rules.
+
+The customer app shares this Firebase project. The source package includes a Firestore rules template aligned to the observed customer app paths and an admin Storage rules template. Review and test both in the Firebase Emulator Suite against the complete app behavior before deploying. The existing project rules had expired, so database operations need valid deployed rules.
+
+Firebase Storage may require a plan upgrade to restore bucket access. Check pricing and budgets before changing the plan. No billing change is included here.
+
+## Build and tests
+
+Use JDK 17 and Android SDK Platform 33. From the extracted Android project directory, run:
+
+```powershell
+.\gradlew.bat testDebugUnitTest assembleDebug
+```
+
+Place the matching local Firebase client configuration at `app/src/google-services.json` first. A GitHub Actions workflow in the source package runs the same test and debug-build tasks. It expects a repository secret named `GOOGLE_SERVICES_JSON`.
+
+## Project diagram
+
+![CandleRushAdmin architecture and data flow](CandleRushAdmin-architecture.svg)
+
+The current source package is [CandleRushAdmin-Mansi-source-fixed.zip](CandleRushAdmin-Mansi-source-fixed.zip).
