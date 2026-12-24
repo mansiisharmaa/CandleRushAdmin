@@ -49,3 +49,16 @@ The canonical remote for this project is `https://github.com/mansiisharmaa/Candl
 ![Candle placeholder artwork](assets/candle.jpg)
 
 The `assets/` folder also includes the Android launcher icon variants.
+
+
+### Standard launcher icons
+
+| mdpi | hdpi | xhdpi | xxhdpi | xxxhdpi |
+| --- | --- | --- | --- | --- |
+| ![Standard mdpi launcher icon](assets/ic_launcher-mdpi.webp) | ![Standard hdpi launcher icon](assets/ic_launcher-hdpi.webp) | ![Standard xhdpi launcher icon](assets/ic_launcher-xhdpi.webp) | ![Standard xxhdpi launcher icon](assets/ic_launcher-xxhdpi.webp) | ![Standard xxxhdpi launcher icon](assets/ic_launcher-xxxhdpi.webp) |
+
+### Round launcher icons
+
+| mdpi | hdpi | xhdpi | xxhdpi | xxxhdpi |
+| --- | --- | --- | --- | --- |
+| ![Round mdpi launcher icon](assets/ic_launcher-round-mdpi.webp) | ![Round hdpi launcher icon](assets/ic_launcher-round-hdpi.webp) | ![Round xhdpi launcher icon](assets/ic_launcher-round-xhdpi.webp) | ![Round xxhdpi launcher icon](assets/ic_launcher-round-xxhdpi.webp) | ![Round xxxhdpi launcher icon](assets/ic_launcher-round-xxxhdpi.webp) |
